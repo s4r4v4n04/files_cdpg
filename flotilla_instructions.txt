@@ -1,0 +1,69 @@
+run this before 
+
+docker-compose down && docker-compose up -d
+
+
+client side :-
+pip install torch torchvision torchaudio
+
+
+
+import socket
+
+
+def get_ip_address() -> str:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.connect(("8.8.8.8", 80))
+        return s.getsockname()[0]
+
+
+def get_ip_address_docker() -> str:
+    return socket.gethostbyname(socket.gethostname())
+
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+server side:-
+
+pip install flask
+python3 -m pip install waitress
+python3 -m pip install pyyaml
+
+python3 -m pip install paho-mqtt
+python3 -m pip install grpcio
+pip install torch torchvision torchaudio
+pip install google
+pip install google-api-python-client
+python3 -m pip install tqdm
+pip install pandaspython3 -m pip install psutil
+python3 -m pip install matplotlib
+pip install redis
+
+Then make sure a Redis server is running:
+sudo apt install redis-server -y
+sudo systemctl start redis
+sudo systemctl enable redis
+
+
+go to ~/Desktop/flotilla/docker
+run docker ps
+if you see redis
+then run :-
+sudo systemctl disable redis-server
+sudo systemctl stop redis-server
+
+redis-cli -h 127.0.0.1 -p 6379 ping  ==> should get PONG
+
+then run python3 flo_server.py again 
+
+pip install "paho-mqtt<2" according to the latest version 
+
+then run all three client , server , and training session 
+cd src && python flo_client.py
+cd src && python flo_server.py
+cd src && python flo_session.py ../config/flotilla_quicksetup_config.yaml --federated_server_endpoint localhost:12345
+
+in different terminals 
+end
+
+
